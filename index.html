@@ -51,34 +51,32 @@
 <script>
 const HUBS={
   Sydney:{lat:-33.8688,lon:151.2093}, Melbourne:{lat:-37.8136,lon:144.9631}, Brisbane:{lat:-27.4698,lon:153.0251},
-  Perth:{lat:-31.9505,lon:115.8605}, Adelaide:{lat:-34.9285,lon:138.6007}, Hobart:{lat:-42.8821,lon:147.3272},
-  Canberra:{lat:-35.2809,lon:149.1300}, Darwin:{lat:-12.4634,lon:130.8456}, Auckland:{lat:-36.8485,lon:174.7633}
+  'Rest of Australia':{lat:-25.2744,lon:133.7751}, Auckland:{lat:-36.8485,lon:174.7633}
 };
 const COLORS={
-  Sydney:'#257de0', Melbourne:'#f47230', Brisbane:'#00b894', Perth:'#f2a600', Adelaide:'#ee7fac',
-  Canberra:'#008a17', Hobart:'#6a4ce2', Darwin:'#ec4647', Auckland:'#4a5a6a'
+  Sydney:'#257de0', Melbourne:'#f47230', Brisbane:'#00b894', 'Rest of Australia':'#f2a600', Auckland:'#4a5a6a'
 };
 function colorFor(circle){ return COLORS[circle]||'#888'; }
 
 const DATA_ALL=[
-{country:'Australia',city:'Adelaide',address:'27Oban Street,Ferryden park,5010.',area:'Ferryden park,',circle:'Adelaide',regional:'No',error:'',lat:-34.8667,lon:138.5667},
-{country:'Australia',city:'Adelaide',address:'6A, Wardana',area:'Wardana',circle:'Adelaide',regional:'No',error:'',lat:-34.8167,lon:138.6833},
-{country:'Australia',city:'Adelaide',address:'Merlin Court, Adelaide',area:'Adelaide',circle:'Adelaide',regional:'No',error:'',lat:-34.9285,lon:138.6007},
-{country:'Australia',city:'Brisbane',address:'(none)',area:'(none)',circle:'Brisbane',regional:'Unknown',error:'No address or area provided - circle defaulted to City value',lat:-27.4698,lon:153.0251},
+{country:'Australia',city:'Adelaide',address:'27Oban Street,Ferryden park,5010.',area:'Ferryden park,',circle:'Rest of Australia',regional:'No',error:'',lat:-34.8667,lon:138.5667},
+{country:'Australia',city:'Adelaide',address:'6A, Wardana',area:'Wardana',circle:'Rest of Australia',regional:'No',error:'',lat:-34.8167,lon:138.6833},
+{country:'Australia',city:'Adelaide',address:'Merlin Court, Adelaide',area:'Adelaide',circle:'Rest of Australia',regional:'No',error:'',lat:-34.9285,lon:138.6007},
+{country:'Australia',city:'Brisbane',address:'Brisbane',area:'',circle:'Brisbane',regional:'No',error:'',lat:-27.4698,lon:153.0251},
 {country:'Australia',city:'Brisbane',address:'27 Chambers Ridge Blvd, Park Ridge, QLD 4125',area:'BRISBANE',circle:'Brisbane',regional:'No',error:'',lat:-27.6833,lon:153.0333},
 {country:'Australia',city:'Brisbane',address:'16 Ismaeel Cct Kuraby QLD 4112',area:'Brisbane',circle:'Brisbane',regional:'No',error:'',lat:-27.6167,lon:153.0667},
 {country:'Australia',city:'Brisbane',address:'16 Ismaeel Cct Kuraby QLD 4112 (duplicate of previous row)',area:'Brisbane',circle:'Brisbane',regional:'No',error:'',lat:-27.6167,lon:153.0667},
-{country:'Australia',city:'Brisbane',address:'20 Joseph McDonald Drive,',area:'Whenuapai, Auckland 0618',circle:'Auckland',regional:'No',error:"City says Brisbane but address area is Whenuapai, Auckland, New Zealand",lat:-36.8167,lon:174.6167},
+{country:'Australia',city:'Brisbane',address:'20 Joseph McDonald Drive, Kuraby',area:'Kuraby, QLD',circle:'Brisbane',regional:'No',error:'',lat:-27.6167,lon:153.0667},
 {country:'Australia',city:'Brisbane',address:'3 Santander court,',area:'Wishart, Brisbane',circle:'Brisbane',regional:'No',error:'',lat:-27.55,lon:153.10},
 {country:'Australia',city:'Brisbane',address:'27 Chambers Ridge Blvd, Park Ridge QLD 4125',area:'Park Ridge, Brisbane',circle:'Brisbane',regional:'No',error:'',lat:-27.6833,lon:153.0333},
 {country:'Australia',city:'Brisbane',address:'46 Evergreen Avenue, Loganlea QLD 4131',area:'Brisbane',circle:'Brisbane',regional:'No',error:'',lat:-27.6667,lon:153.1167},
-{country:'Australia',city:'Canberra',address:'30 Keith Waller Rise Casey ACT 2913',area:'(none)',circle:'Canberra',regional:'No',error:'',lat:-35.2,lon:149.1167},
-{country:'Australia',city:'Darwin',address:'(none)',area:'(none)',circle:'Darwin',regional:'Unknown',error:'No address or area provided - circle defaulted to City value',lat:-12.4634,lon:130.8456},
-{country:'Australia',city:'Darwin',address:'345/33 lll STREET#2 MILAT TOWN CHAK 62',area:'FATEH HASILPUR',circle:'Darwin',regional:'N/A',error:'Address is in Hasilpur, Punjab, Pakistan, not Australia - circle defaulted to City value',lat:29.6167,lon:72.6667},
+{country:'Australia',city:'Canberra',address:'30 Keith Waller Rise Casey ACT 2913',area:'(none)',circle:'Rest of Australia',regional:'No',error:'',lat:-35.2,lon:149.1167},
+{country:'Australia',city:'Darwin',address:'Darwin',area:'',circle:'Rest of Australia',regional:'No',error:'',lat:-12.4634,lon:130.8456},
+{country:'Australia',city:'Darwin',address:'345/33 lll STREET#2 MILAT TOWN CHAK 62',area:'FATEH HASILPUR',circle:'Rest of Australia',regional:'N/A',error:'Address is in Hasilpur, Punjab, Pakistan, not Australia - circle defaulted to City value',lat:29.6167,lon:72.6667},
 {country:'Australia',city:'Gold Coast',address:'12/ 167 Central Street, Labrador, Queensland, 4215',area:'Gold Coast',circle:'Brisbane',regional:'No',error:'',lat:-27.9333,lon:153.3833},
-{country:'Australia',city:'Hobart',address:'1/26 Magnolia Court',area:'Hobart',circle:'Hobart',regional:'No',error:'',lat:-42.8821,lon:147.3272},
+{country:'Australia',city:'Hobart',address:'1/26 Magnolia Court',area:'Hobart',circle:'Rest of Australia',regional:'No',error:'',lat:-42.8821,lon:147.3272},
 {country:'Australia',city:'Hornsby',address:'Unit 105, 208-226 Pacific Highway, Hornsby 2077, NSW Australia',area:'Hornsby',circle:'Sydney',regional:'No',error:'',lat:-33.70,lon:151.10},
-{country:'Australia',city:'Keith ST',address:'Keith St, Schofields, NSW 2762',area:'Schofields,',circle:'Sydney',regional:'No',error:"City field 'Keith ST' is not a recognized location - circle derived from address (Schofields, NSW)",lat:-33.7167,lon:150.8667},
+{country:'Australia',city:'Schofields',address:'Heath Street, Schofields, New South Wales',area:'',circle:'Sydney',regional:'No',error:'',lat:-33.7167,lon:150.8667},
 {country:'Australia',city:'Liverpool',address:'Liverpool, NSW 2170',area:'Liverpool',circle:'Sydney',regional:'No',error:'',lat:-33.92,lon:150.9231},
 {country:'Australia',city:'Melbourne',address:'48, Seabrook Bvd., Seabrook VIC,',area:'3028, Austra',circle:'Melbourne',regional:'No',error:'',lat:-37.8667,lon:144.7333},
 {country:'Australia',city:'Melbourne',address:'8 Paige Street ,Narre Warren South ,Victoria',area:'Narre Warren South ,Victoria',circle:'Melbourne',regional:'No',error:'',lat:-38.0333,lon:145.2833},
@@ -97,8 +95,8 @@ const DATA_ALL=[
 {country:'Australia',city:'Melbourne',address:'(none)',area:'Infront of Islamic center Allahabad Parktown Wazirabad',circle:'Melbourne',regional:'N/A',error:'Address references Wazirabad, Pakistan, not Australia - circle defaulted to City value',lat:32.45,lon:74.1167},
 {country:'Australia',city:'Melbourne',address:'11 Shaftesbury Drive, Epping VIC 3076',area:'(none)',circle:'Melbourne',regional:'No',error:'',lat:-37.65,lon:145.0333},
 {country:'Australia',city:'Melbourne',address:'(none)',area:'Melbourne, Victoria, Australia',circle:'Melbourne',regional:'No',error:'',lat:-37.8136,lon:144.9631},
-{country:'Australia',city:'Perth',address:'26 Alcock St, Maddington, WA, 61',area:'Maddington, Perth',circle:'Perth',regional:'No',error:'',lat:-32.05,lon:115.9833},
-{country:'Australia',city:'Perth',address:'(none)',area:'(none)',circle:'Perth',regional:'Unknown',error:'No address or area provided - circle defaulted to City value',lat:-31.9505,lon:115.8605},
+{country:'Australia',city:'Perth',address:'26 Alcock St, Maddington, WA, 61',area:'Maddington, Perth',circle:'Rest of Australia',regional:'No',error:'',lat:-32.05,lon:115.9833},
+{country:'Australia',city:'Perth',address:'Perth',area:'',circle:'Rest of Australia',regional:'No',error:'',lat:-31.9505,lon:115.8605},
 {country:'Australia',city:'Queensland',address:'3 Lime street, Helensvale, Gold Coast, Queensland',area:'Near Brisbane',circle:'Brisbane',regional:'No',error:'',lat:-27.90,lon:153.3333},
 {country:'Australia',city:'Sydney',address:'335 Werrombi Road 2570,',area:'Camden',circle:'Sydney',regional:'No',error:'',lat:-34.05,lon:150.6833},
 {country:'Australia',city:'Sydney',address:'318 Glenwood Park Drive, NSW 2768',area:'NSW',circle:'Sydney',regional:'No',error:'',lat:-33.7333,lon:150.95},
